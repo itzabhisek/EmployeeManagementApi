@@ -6,6 +6,10 @@ import com.apiexample_sep.exception.ResourceNotFoundException;
 import com.apiexample_sep.repository.EmployeeRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -41,10 +45,14 @@ public class EmployeeService {
         return  employeeDto;
     }
 
-    public List<Employee> getAllEmployees() {
-        List<Employee> employees = employeeRepository.findAll();
+    public List<Employee> getAllEmployees(int pageNo, int pageSize, String sortBy, String sortDir) {
 
-        return employees;
+        Sort sort = sortDir.equalsIgnoreCase("asc")?Sort.by(Sort.Direction.ASC,sortBy):Sort.by(Sort.Direction.DESC,sortBy);
+        Pageable pageable = PageRequest.of(pageNo,pageSize, sort);
+
+        Page<Employee> employees = employeeRepository.findAll(pageable);
+        List<Employee> contents = employees.getContent();
+        return contents;
 
     }
 

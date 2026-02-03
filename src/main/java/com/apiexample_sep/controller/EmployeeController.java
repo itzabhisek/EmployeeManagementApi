@@ -77,10 +77,17 @@ public class EmployeeController {
               return new ResponseEntity<>(response, HttpStatus.OK);
         }
 
-        //http://localhost:8080/api/v1/employee/all
+        //http://localhost:8080/api/v1/employee/all?pageNo=0&pageSize=5
     @GetMapping("/all")
-        public ResponseEntity<APIResponse<List<Employee>>> getEmployees(){
-            List<Employee> employees = employeeService.getAllEmployees();
+        public ResponseEntity<APIResponse<List<Employee>>> getEmployees(
+            @RequestParam(name="pageNo", defaultValue = "0",required=false) int pageNo,
+            @RequestParam(name="pageSize", defaultValue ="5", required = false)  int pageSize,
+            @RequestParam(name="sortBy", defaultValue ="id", required = false)  String  sortBy,
+            @RequestParam(name="sortDir", defaultValue ="id", required = false)  String sortDir
+    ){
+
+
+            List<Employee> employees = employeeService.getAllEmployees(pageNo,pageSize, sortBy,sortDir);
             APIResponse<List<Employee>> response = new APIResponse<>();
             response.setMessage("Done");
             response.setData(employees);
